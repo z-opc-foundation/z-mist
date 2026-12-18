@@ -13,8 +13,6 @@ import com.zifang.z.mist.core.domain.entity.ZMistRotationPolicy;
 import com.zifang.z.mist.core.domain.mapper.ZMistRotationHistoryMapper;
 import com.zifang.z.mist.core.domain.mapper.ZMistRotationPolicyMapper;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +40,6 @@ import java.util.Map;
  *   <li>GET    /api/rotation/history/page       — 查询轮换历史</li>
  * </ul>
  */
-@Tag(name = "轮换策略(FEATURE026)")
 @RestController("zMistRotationPolicyController")
 @RequestMapping("/api/rotation")
 public class RotationPolicyController {
@@ -56,7 +53,6 @@ public class RotationPolicyController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @Operation(summary = "创建轮换策略")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping("/policy")
     @BizApi(summary = "create", description = "", tags = { "z-mist" })
@@ -98,7 +94,6 @@ public class RotationPolicyController {
         }
     }
 
-    @Operation(summary = "更新轮换策略")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PutMapping("/policy/{id}")
     @BizApi(summary = "update", description = "", tags = { "z-mist" })
@@ -119,7 +114,6 @@ public class RotationPolicyController {
         return result;
     }
 
-    @Operation(summary = "删除轮换策略")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @DeleteMapping("/policy/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
@@ -137,7 +131,6 @@ public class RotationPolicyController {
         return result;
     }
 
-    @Operation(summary = "分页查询轮换策略")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/policy/page")
     @BizApi(summary = "policyPage", description = "", tags = { "z-mist" })
@@ -163,7 +156,6 @@ public class RotationPolicyController {
         return result;
     }
 
-    @Operation(summary = "立即触发轮换")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping("/policy/{id}/trigger")
     @BizApi(summary = "trigger", description = "", tags = { "z-mist" })
@@ -221,7 +213,6 @@ public class RotationPolicyController {
         return result;
     }
 
-    @Operation(summary = "分页查询轮换历史")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/history/page")
     @BizApi(summary = "historyPage", description = "", tags = { "z-mist" })

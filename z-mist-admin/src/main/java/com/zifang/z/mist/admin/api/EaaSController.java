@@ -5,8 +5,6 @@ import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
 import com.zifang.z.mist.admin.api.request.EaaSRequest;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -32,7 +30,6 @@ import java.util.Map;
  *   <li>POST /api/eaas/decrypt — 解密</li>
  * </ul>
  */
-@Tag(name = "加密即服务 EaaS(FEATURE026)")
 @RestController("zMistEaaSController")
 @RequestMapping("/api/eaas")
 public class EaaSController {
@@ -40,7 +37,6 @@ public class EaaSController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @Operation(summary = "加密(不落库)")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping("/encrypt")
     @BizApi(summary = "encrypt", description = "", tags = { "z-mist" })
@@ -73,7 +69,6 @@ public class EaaSController {
         return result;
     }
 
-    @Operation(summary = "解密(不落库)")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @PostMapping("/decrypt")
     @BizApi(summary = "decrypt", description = "", tags = { "z-mist" })

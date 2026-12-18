@@ -13,8 +13,6 @@ import com.zifang.z.mist.core.domain.entity.ZMistSecretInfo;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
 import com.zifang.z.mist.web.api.request.SecretReq;
 import com.zifang.z.mist.web.api.response.SecretResp;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,7 +48,6 @@ import java.util.concurrent.atomic.AtomicInteger;
  * <p>FEATURE021 增强：每次操作写 z_mist_secret_access_log（通过 IZMistSecretService.recordAccess）。
  * FEATURE022 增强：@PreAuthorize 权限注解 + 简单内存限流（防爆破）。
  */
-@Tag(name = "密钥管理")
 @RestController("zMistSecretController")
 @RequestMapping("/api/secret")
 public class SecretController {
@@ -248,7 +245,6 @@ public class SecretController {
      * @param request HTTP 请求,用于获取操作者与客户端 IP
      * @return 包含 success、data、message 的结果映射
      */
-    @Operation(summary = "保存密钥")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping
     @BizApi(summary = "保存(新增)密钥", description = "保存(新增)密钥. 对必填字段缺失时填充默认值,执行 PUT 限流检查,并在结束前记录访问日志. 请求体先经 #bindRequestBody 归一化并校验：未知字段一律拒绝， 不会再像早前那样\"反序列化成全 null → 补默认值 → 落一条 key/name 全 NULL 的行\"。", tags = { "z-mist" })
@@ -318,7 +314,6 @@ public class SecretController {
      * @param request HTTP 请求,用于获取操作者与客户端 IP
      * @return 包含 success、data、message 的结果映射
      */
-    @Operation(summary = "更新密钥")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PutMapping
     @BizApi(summary = "更新已有密钥", description = "更新已有密钥. 复用 PUT 限流桶,并在结束前记录访问日志. 与 #saveSecret 同一套请求体契约：未知字段拒绝、secret_key 与 encrypted_value 必填 ⇒ 不会再把已有行刷成 null。", tags = { "z-mist" })
@@ -370,7 +365,6 @@ public class SecretController {
      * @param request   HTTP 请求,用于获取操作者与客户端 IP
      * @return 包含 success、message 的结果映射
      */
-    @Operation(summary = "删除密钥")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @DeleteMapping
     @BizApi(summary = "按 secretKey 删除密钥", description = "按 secretKey 删除密钥.", tags = { "z-mist" })
@@ -422,7 +416,6 @@ public class SecretController {
      * @param request   HTTP 请求,用于获取操作者与客户端 IP
      * @return 包含 success、data 的结果映射
      */
-    @Operation(summary = "获取密钥详情")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/get")
     @BizApi(summary = "获取密钥详情", description = "获取密钥详情.", tags = { "z-mist" })
@@ -480,7 +473,6 @@ public class SecretController {
      * @param request   HTTP 请求,用于获取操作者与客户端 IP
      * @return 包含 success、data、total 的结果映射
      */
-    @Operation(summary = "密钥列表")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/list")
     @BizApi(summary = "密钥列表查询", description = "密钥列表查询. namespace 缺省语义与 /api/secret/search 对齐： 不传 = 不过滤 。 早前这里是 defaultValue = \"\"，空串又会被当成\"精确匹配 namespace=''\"， 于是同一个参数名在 list 与 search 上给出两份答案（实测 list total=1 / search total=11）。 现在缺省传 null，由服务层统一按\"空 = 不过滤\"处理。", tags = { "z-mist" })

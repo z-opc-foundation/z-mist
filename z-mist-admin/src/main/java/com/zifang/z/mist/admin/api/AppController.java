@@ -12,8 +12,6 @@ import com.zifang.z.mist.common.Result;
 import com.zifang.z.mist.core.domain.entity.ZMistAppInfo;
 import com.zifang.z.mist.core.domain.mapper.ZMistAppInfoMapper;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +40,6 @@ import java.util.Map;
  *   <li>POST   /api/app/{id}/reset-secret — 重置 appSecret</li>
  * </ul>
  */
-@Tag(name = "应用管理(FEATURE026)")
 @RestController("zMistAppController")
 @RequestMapping("/api/app")
 public class AppController {
@@ -53,7 +50,6 @@ public class AppController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @Operation(summary = "创建应用")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping
     @BizApi(summary = "create", description = "", tags = { "z-mist" })
@@ -90,7 +86,6 @@ public class AppController {
         return result;
     }
 
-    @Operation(summary = "更新应用")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PutMapping("/{id}")
     @BizApi(summary = "update", description = "", tags = { "z-mist" })
@@ -110,7 +105,6 @@ public class AppController {
         return result;
     }
 
-    @Operation(summary = "删除应用")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @DeleteMapping("/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
@@ -129,7 +123,6 @@ public class AppController {
         return result;
     }
 
-    @Operation(summary = "分页查询应用")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/page")
     @BizApi(summary = "page", description = "", tags = { "z-mist" })
@@ -160,7 +153,6 @@ public class AppController {
         return result;
     }
 
-    @Operation(summary = "查询应用详情")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/{id}")
     @BizApi(summary = "get", description = "", tags = { "z-mist" })
@@ -172,7 +164,6 @@ public class AppController {
         return result;
     }
 
-    @Operation(summary = "重置 appSecret")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping("/{id}/reset-secret")
     @BizApi(summary = "resetSecret", description = "", tags = { "z-mist" })

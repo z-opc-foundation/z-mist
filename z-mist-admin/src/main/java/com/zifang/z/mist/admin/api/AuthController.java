@@ -6,8 +6,6 @@ import com.zifang.z.meta.api.annotation.BizParam;
 import com.zifang.z.mist.admin.api.request.LoginRequest;
 import com.zifang.z.mist.admin.api.response.LoginResp;
 import com.zifang.z.mist.common.Result;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.crypto.bcrypt.BCrypt;
@@ -38,7 +36,6 @@ import javax.sql.DataSource;
  *   <li>POST /api/auth/logout   — 登出(无状态,仅前端清 token)</li>
  * </ul>
  */
-@Tag(name = "本地认证(FEATURE026)")
 @RestController("zMistAuthController")
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -49,7 +46,6 @@ public class AuthController {
     @Resource(name = "dataSourceMist")
     private DataSource dataSource;
 
-    @Operation(summary = "登录获取 token")
     @PostMapping("/login")
     @BizApi(summary = "login", description = "", tags = { "z-mist" })
     public Result<LoginResp> login(@RequestBody @BizParam(name = "req", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) LoginRequest req, HttpServletRequest request) {
@@ -119,7 +115,6 @@ public class AuthController {
         }
     }
 
-    @Operation(summary = "登出(仅前端清 token,无状态)")
     @PostMapping("/logout")
     @BizApi(summary = "logout", description = "", tags = { "z-mist" })
     public Result<Void> logout(HttpServletRequest request) {

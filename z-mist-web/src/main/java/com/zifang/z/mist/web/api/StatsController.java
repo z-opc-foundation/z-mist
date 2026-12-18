@@ -9,8 +9,6 @@ import com.zifang.z.mist.core.domain.entity.ZMistStatsDaily;
 import com.zifang.z.mist.core.domain.mapper.ZMistSecretAccessLogMapper;
 import com.zifang.z.mist.core.domain.mapper.ZMistSecretInfoMapper;
 import com.zifang.z.mist.core.domain.mapper.ZMistStatsDailyMapper;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,7 +33,6 @@ import java.util.*;
  *   <li>GET /api/stats/expiring        — 即将过期密钥(7 天内)</li>
  * </ul>
  */
-@Tag(name = "数据看板(FEATURE026)")
 @RestController("zMistStatsController")
 @RequestMapping("/api/stats")
 public class StatsController {
@@ -49,7 +46,6 @@ public class StatsController {
     @Autowired
     private ZMistSecretAccessLogMapper accessLogMapper;
 
-    @Operation(summary = "总览数据")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/overview")
     @BizApi(summary = "overview", description = "", tags = { "z-mist" })
@@ -81,7 +77,6 @@ public class StatsController {
         return result;
     }
 
-    @Operation(summary = "最近 N 天每日统计")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/daily")
     @BizApi(summary = "daily", description = "", tags = { "z-mist" })
@@ -115,7 +110,6 @@ public class StatsController {
         return result;
     }
 
-    @Operation(summary = "TOP N 访问密钥(7 天内)")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/top-secrets")
     @BizApi(summary = "topSecrets", description = "", tags = { "z-mist" })
@@ -152,7 +146,6 @@ public class StatsController {
         return result;
     }
 
-    @Operation(summary = "即将过期密钥(7 天内)")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/expiring")
     @BizApi(summary = "expiring", description = "", tags = { "z-mist" })

@@ -15,8 +15,6 @@ import com.zifang.z.mist.core.domain.service.impl.ZMistSecretServiceImpl;
 import com.zifang.z.mist.web.api.request.SecretReq;
 import com.zifang.z.mist.web.api.response.EnvelopeResp;
 import com.zifang.z.mist.web.api.response.MasterKeyHistoryResp;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -46,7 +44,6 @@ import java.util.Map;
  *   <li>GET  /api/bulk/export            — 批量导出</li>
  * </ul>
  */
-@Tag(name = "主密钥+批量(FEATURE026)")
 @RestController("zMistMasterKeyController")
 @RequestMapping("/api")
 public class MasterKeyController {
@@ -63,7 +60,6 @@ public class MasterKeyController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @Operation(summary = "查看主密钥历史")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/master-key/list")
     @BizApi(summary = "listMasterKeys", description = "", tags = { "z-mist" })
@@ -76,7 +72,6 @@ public class MasterKeyController {
         return result;
     }
 
-    @Operation(summary = "主密钥轮换(re-encrypt 所有密钥值)")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping("/master-key/rotate")
     @BizApi(summary = "rotate", description = "", tags = { "z-mist" })
@@ -165,7 +160,6 @@ public class MasterKeyController {
         return result;
     }
 
-    @Operation(summary = "信封加密(主密钥+数据密钥)")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping("/master-key/envelope")
     @BizApi(summary = "envelope", description = "", tags = { "z-mist" })
@@ -192,7 +186,6 @@ public class MasterKeyController {
         return result;
     }
 
-    @Operation(summary = "解封(主密钥解数据密钥 + 数据密钥解业务数据)")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @PostMapping("/master-key/unenvelope")
     @BizApi(summary = "unenvelope", description = "", tags = { "z-mist" })
@@ -213,7 +206,6 @@ public class MasterKeyController {
         return result;
     }
 
-    @Operation(summary = "批量导入密钥(JSON 数组)")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping("/bulk/import")
     @BizApi(summary = "bulkImport", description = "", tags = { "z-mist" })
@@ -243,7 +235,6 @@ public class MasterKeyController {
         return result;
     }
 
-    @Operation(summary = "批量导出密钥")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/bulk/export")
     @BizApi(summary = "bulkExport", description = "", tags = { "z-mist" })

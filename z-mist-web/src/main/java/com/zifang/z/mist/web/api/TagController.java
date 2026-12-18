@@ -10,8 +10,6 @@ import com.zifang.z.mist.core.domain.mapper.ZMistSecretTagMapper;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
 import com.zifang.z.mist.web.api.request.TagReq;
 import com.zifang.z.mist.web.api.response.TagResp;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,7 +36,6 @@ import java.util.Map;
  *   <li>GET    /api/tag/search       — 按标签搜索密钥</li>
  * </ul>
  */
-@Tag(name = "标签管理(FEATURE026)")
 @RestController("zMistTagController")
 @RequestMapping("/api/tag")
 public class TagController {
@@ -49,7 +46,6 @@ public class TagController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @Operation(summary = "添加标签(upsert)")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PostMapping
     @BizApi(summary = "add", description = "", tags = { "z-mist" })
@@ -95,7 +91,6 @@ public class TagController {
         return result;
     }
 
-    @Operation(summary = "删除标签")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @DeleteMapping("/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
@@ -113,7 +108,6 @@ public class TagController {
         return result;
     }
 
-    @Operation(summary = "查询某密钥的所有标签")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/by-secret")
     @BizApi(summary = "listBySecret", description = "", tags = { "z-mist" })
@@ -136,7 +130,6 @@ public class TagController {
         return result;
     }
 
-    @Operation(summary = "按 tagKey/tagValue 搜索密钥")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/search")
     @BizApi(summary = "search", description = "", tags = { "z-mist" })

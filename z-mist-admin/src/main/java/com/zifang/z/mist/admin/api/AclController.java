@@ -11,8 +11,6 @@ import com.zifang.z.mist.common.Result;
 import com.zifang.z.mist.core.domain.entity.ZMistSecretAcl;
 import com.zifang.z.mist.core.domain.mapper.ZMistSecretAclMapper;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -40,7 +38,6 @@ import java.util.Map;
  *   <li>GET    /api/acl/check            — 校验授权</li>
  * </ul>
  */
-@Tag(name = "授权管理(FEATURE026)")
 @RestController("zMistAclController")
 @RequestMapping("/api/acl")
 public class AclController {
@@ -51,7 +48,6 @@ public class AclController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @Operation(summary = "创建授权")
     @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping
     @BizApi(summary = "create", description = "", tags = { "z-mist" })
@@ -86,7 +82,6 @@ public class AclController {
         }
     }
 
-    @Operation(summary = "更新授权")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @PutMapping("/{id}")
     @BizApi(summary = "update", description = "", tags = { "z-mist" })
@@ -106,7 +101,6 @@ public class AclController {
         return result;
     }
 
-    @Operation(summary = "删除授权")
     @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
     @DeleteMapping("/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
@@ -125,7 +119,6 @@ public class AclController {
         return result;
     }
 
-    @Operation(summary = "分页查询授权")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/page")
     @BizApi(summary = "page", description = "", tags = { "z-mist" })
@@ -166,7 +159,6 @@ public class AclController {
         return result;
     }
 
-    @Operation(summary = "校验应用是否被授权访问密钥")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/check")
     @BizApi(summary = "check", description = "", tags = { "z-mist" })

@@ -8,8 +8,6 @@ import com.zifang.z.mist.common.Result;
 import com.zifang.z.mist.core.domain.entity.ZMistSecretAccessLog;
 import com.zifang.z.mist.core.domain.mapper.ZMistSecretAccessLogMapper;
 import com.zifang.z.mist.web.api.response.AccessLogResp;
-import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -35,7 +33,6 @@ import java.util.Map;
  *   <li>GET /api/log/failed     — 失败日志</li>
  * </ul>
  */
-@Tag(name = "访问日志(FEATURE026)")
 @RestController("zMistAccessLogController")
 @RequestMapping("/api/log")
 public class AccessLogController {
@@ -43,7 +40,6 @@ public class AccessLogController {
     @Autowired
     private ZMistSecretAccessLogMapper accessLogMapper;
 
-    @Operation(summary = "分页查询访问日志")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/page")
     @BizApi(summary = "page", description = "", tags = { "z-mist" })
@@ -96,7 +92,6 @@ public class AccessLogController {
         return result;
     }
 
-    @Operation(summary = "查询最近 N 条日志")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/recent")
     @BizApi(summary = "recent", description = "", tags = { "z-mist" })
@@ -110,7 +105,6 @@ public class AccessLogController {
         return result;
     }
 
-    @Operation(summary = "查询失败日志")
     @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
     @GetMapping("/failed")
     @BizApi(summary = "failed", description = "", tags = { "z-mist" })
