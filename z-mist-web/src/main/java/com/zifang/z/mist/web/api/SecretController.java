@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
@@ -208,7 +209,7 @@ public class SecretController {
         if (v == null) {
             v = rawBody.get("secretKey");
         }
-        return v == null ? null : String.valueOf(v);
+        return StringUtil.parseString(v);
     }
 
     /**
