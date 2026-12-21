@@ -234,7 +234,7 @@ function SecretList() {
                             icon={<PlusOutlined/>}
                             onClick={() => navigate('add')}
                         >
-                            新增密钥
+                            新增
                         </Button>
                     </Space>
                 }
