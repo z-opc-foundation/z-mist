@@ -272,7 +272,7 @@ function SecretDetail() {
                                     size="small"
                                     rowKey="id"
                                     dataSource={history}
-                                    pagination={{pageSize: 10}}
+                                    pagination={{pageSize: 10, showSizeChanger: true}}
                                     /* fixed:'right' 的列需要 scroll.x 才有表内滚动，否则溢出抽屉。 */
                                     scroll={{x: 760}}
                                     columns={[
