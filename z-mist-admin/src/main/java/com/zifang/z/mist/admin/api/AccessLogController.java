@@ -40,7 +40,7 @@ public class AccessLogController {
     @Autowired
     private ZMistSecretAccessLogMapper accessLogMapper;
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/page")
     @BizApi(summary = "page", description = "", tags = { "z-mist" })
     public Map<String, Object> page(
@@ -92,7 +92,7 @@ public class AccessLogController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/recent")
     @BizApi(summary = "recent", description = "", tags = { "z-mist" })
     public Result<List<AccessLogResp>> recent(@RequestParam(defaultValue = "10") @BizParam(name = "limit", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.QUERY) int limit) {
@@ -105,7 +105,7 @@ public class AccessLogController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/failed")
     @BizApi(summary = "failed", description = "", tags = { "z-mist" })
     public Result<List<AccessLogResp>> failed(@RequestParam(defaultValue = "50") @BizParam(name = "limit", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.QUERY) int limit) {

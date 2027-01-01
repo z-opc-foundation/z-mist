@@ -13,6 +13,7 @@ import com.zifang.z.mist.core.domain.mapper.ZMistRotationPolicyMapper;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
 import com.zifang.z.mist.web.api.request.RotationPolicyReq;
 import com.zifang.z.mist.web.api.response.RotationPolicyResp;
+import com.zifang.z.mist.web.config.MistOperatorResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,7 +54,7 @@ public class RotationPolicyController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/policy")
     @BizApi(summary = "create", description = "", tags = { "z-mist" })
     public Result<RotationPolicyResp> create(@RequestBody @BizParam(name = "policyReq", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) RotationPolicyReq policyReq, HttpServletRequest request) {
@@ -93,7 +94,7 @@ public class RotationPolicyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PutMapping("/policy/{id}")
     @BizApi(summary = "update", description = "", tags = { "z-mist" })
     public Result<RotationPolicyResp> update(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, @RequestBody @BizParam(name = "policyReq", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) RotationPolicyReq policyReq,
@@ -113,7 +114,7 @@ public class RotationPolicyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @DeleteMapping("/policy/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
     public Result<Void> delete(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, HttpServletRequest request) {
@@ -130,7 +131,7 @@ public class RotationPolicyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/policy/page")
     @BizApi(summary = "policyPage", description = "", tags = { "z-mist" })
     public Map<String, Object> policyPage(
@@ -155,7 +156,7 @@ public class RotationPolicyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/policy/{id}/trigger")
     @BizApi(summary = "trigger", description = "", tags = { "z-mist" })
     public Result<Void> trigger(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, HttpServletRequest request) {
@@ -211,7 +212,7 @@ public class RotationPolicyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/history/page")
     @BizApi(summary = "historyPage", description = "", tags = { "z-mist" })
     public Map<String, Object> historyPage(
@@ -242,8 +243,7 @@ public class RotationPolicyController {
     }
 
     private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        return (xff != null && !xff.isEmpty()) ? xff : "anonymous";
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {

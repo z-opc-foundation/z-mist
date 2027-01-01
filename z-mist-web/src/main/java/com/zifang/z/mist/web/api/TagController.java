@@ -10,6 +10,7 @@ import com.zifang.z.mist.core.domain.mapper.ZMistSecretTagMapper;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
 import com.zifang.z.mist.web.api.request.TagReq;
 import com.zifang.z.mist.web.api.response.TagResp;
+import com.zifang.z.mist.web.config.MistOperatorResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -46,7 +47,7 @@ public class TagController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping
     @BizApi(summary = "add", description = "", tags = { "z-mist" })
     public Result<TagResp> add(@RequestBody @BizParam(name = "tagReq", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) TagReq tagReq, HttpServletRequest request) {
@@ -91,7 +92,7 @@ public class TagController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @DeleteMapping("/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
     public Result<Void> delete(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, HttpServletRequest request) {
@@ -108,7 +109,7 @@ public class TagController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/by-secret")
     @BizApi(summary = "listBySecret", description = "", tags = { "z-mist" })
     public Map<String, Object> listBySecret(
@@ -130,7 +131,7 @@ public class TagController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/search")
     @BizApi(summary = "search", description = "", tags = { "z-mist" })
     public Map<String, Object> search(
@@ -152,8 +153,7 @@ public class TagController {
     }
 
     private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        return (xff != null && !xff.isEmpty()) ? xff : "anonymous";
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {

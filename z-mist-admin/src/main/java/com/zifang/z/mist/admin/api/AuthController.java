@@ -3,9 +3,11 @@ package com.zifang.z.mist.admin.api;
 import com.zifang.z.meta.api.annotation.BizApi;
 import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
+import com.zifang.z.mist.admin.config.MistLoginTokenStore;
 import com.zifang.z.mist.admin.api.request.LoginRequest;
 import com.zifang.z.mist.admin.api.response.LoginResp;
 import com.zifang.z.mist.common.Result;
+import com.zifang.z.mist.admin.config.MistOperatorResolver;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.crypto.bcrypt.BCrypt;
@@ -17,7 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.util.UUID;
 import javax.sql.DataSource;
 
 /**
@@ -45,6 +46,9 @@ public class AuthController {
             LOGIN_ATTEMPTS = new java.util.concurrent.ConcurrentHashMap<>();
     @Resource(name = "dataSourceMist")
     private DataSource dataSource;
+
+    @Resource(name = "mistLoginTokenStore")
+    private MistLoginTokenStore tokenStore;
 
     @PostMapping("/login")
     @BizApi(summary = "login", description = "", tags = { "z-mist" })
@@ -96,7 +100,7 @@ public class AuthController {
                         }
                         // 成功: 清除失败计数
                         attempts.set(0);
-                        String token = UUID.randomUUID().toString().replace("-", "");
+                        String token = tokenStore.issue(req.username);
                         result.setSuccess(true);
                         result.setData(new LoginResp(token, req.username, "ROLE_ADMIN"));
                         success = true;
@@ -121,6 +125,10 @@ public class AuthController {
         Result<Void> result = new Result<>();
         result.setSuccess(true);
         result.setMessage("已登出");
+        String token = bearerToken(request);
+        if (tokenStore != null) {
+            tokenStore.revoke(token);
+        }
         // FEATURE065: 登出审计
         writeLog(currentOperator(request), "LOGOUT", request, true, null);
         return result;
@@ -151,12 +159,16 @@ public class AuthController {
         }
     }
 
-    private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        if (xff != null && !xff.isEmpty()) {
-            return xff;
+    private String bearerToken(HttpServletRequest request) {
+        String header = request.getHeader("Authorization");
+        if (header == null || header.isEmpty()) {
+            return null;
         }
-        return "anonymous";
+        return header.startsWith("Bearer ") ? header.substring(7) : header;
+    }
+
+    private String currentOperator(HttpServletRequest request) {
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {

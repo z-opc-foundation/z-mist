@@ -60,7 +60,7 @@ public class MasterKeyController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/master-key/list")
     @BizApi(summary = "listMasterKeys", description = "", tags = { "z-mist" })
     public Result<List<MasterKeyHistoryResp>> listMasterKeys() {
@@ -72,7 +72,7 @@ public class MasterKeyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/master-key/rotate")
     @BizApi(summary = "rotate", description = "", tags = { "z-mist" })
     public Map<String, Object> rotate(@RequestParam(required = false) @BizParam(name = "newMasterKey", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String newMasterKey) {
@@ -164,7 +164,7 @@ public class MasterKeyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/master-key/envelope")
     @BizApi(summary = "envelope", description = "", tags = { "z-mist" })
     public Result<EnvelopeResp> envelope(@RequestParam @BizParam(name = "plainText", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.QUERY) String plainText) {
@@ -190,7 +190,7 @@ public class MasterKeyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @PostMapping("/master-key/unenvelope")
     @BizApi(summary = "unenvelope", description = "", tags = { "z-mist" })
     public Result<String> unenvelope(
@@ -210,7 +210,7 @@ public class MasterKeyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/bulk/import")
     @BizApi(summary = "bulkImport", description = "", tags = { "z-mist" })
     public Map<String, Object> bulkImport(@RequestBody @BizParam(name = "secrets", type = BizField.FieldType.JSON, description = "", position = BizParam.Position.BODY) List<SecretReq> secrets) {
@@ -239,7 +239,7 @@ public class MasterKeyController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/bulk/export")
     @BizApi(summary = "bulkExport", description = "", tags = { "z-mist" })
     public Map<String, Object> bulkExport(

@@ -8,6 +8,7 @@ import com.zifang.z.mist.common.Result;
 import com.zifang.z.mist.core.domain.entity.ZMistSecretHistory;
 import com.zifang.z.mist.core.domain.entity.ZMistSecretInfo;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
+import com.zifang.z.mist.admin.config.MistOperatorResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +43,7 @@ public class SecretOperationController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/plain")
     @BizApi(summary = "getPlain", description = "", tags = { "z-mist" })
     public Result<String> getPlain(
@@ -73,7 +74,7 @@ public class SecretOperationController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/search")
     @BizApi(summary = "search", description = "", tags = { "z-mist" })
     public Map<String, Object> search(
@@ -105,7 +106,7 @@ public class SecretOperationController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/history/list")
     @BizApi(summary = "historyList", description = "", tags = { "z-mist" })
     public Map<String, Object> historyList(
@@ -136,7 +137,7 @@ public class SecretOperationController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/rollback")
     @BizApi(summary = "rollback", description = "", tags = { "z-mist" })
     public Result<SecretResp> rollback(
@@ -161,7 +162,7 @@ public class SecretOperationController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/rotate")
     @BizApi(summary = "rotate", description = "", tags = { "z-mist" })
     public Result<SecretResp> rotate(
@@ -192,7 +193,7 @@ public class SecretOperationController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @PostMapping("/dynamic/generate")
     @BizApi(summary = "generateDynamic", description = "", tags = { "z-mist" })
     public Map<String, Object> generateDynamic(
@@ -227,7 +228,7 @@ public class SecretOperationController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/dynamic/{dynKey}")
     @BizApi(summary = "readDynamic", description = "", tags = { "z-mist" })
     public Result<String> readDynamic(@PathVariable @BizParam(name = "dynKey", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.PATH) String dynKey, HttpServletRequest request) {
@@ -250,7 +251,7 @@ public class SecretOperationController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @DeleteMapping("/dynamic/{dynKey}")
     @BizApi(summary = "revokeDynamic", description = "", tags = { "z-mist" })
     public Result<Void> revokeDynamic(@PathVariable @BizParam(name = "dynKey", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.PATH) String dynKey, HttpServletRequest request) {
@@ -274,11 +275,7 @@ public class SecretOperationController {
     }
 
     private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        if (xff != null && !xff.trim().isEmpty()) {
-            return xff.trim();
-        }
-        return "anonymous";
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {

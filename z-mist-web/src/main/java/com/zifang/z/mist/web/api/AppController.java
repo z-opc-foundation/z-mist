@@ -12,6 +12,7 @@ import com.zifang.z.mist.core.domain.service.IZMistSecretService;
 import com.zifang.z.mist.web.api.request.AppReq;
 import com.zifang.z.mist.web.api.response.AppResp;
 import com.zifang.z.mist.web.api.response.ResetSecretResp;
+import com.zifang.z.mist.web.config.MistOperatorResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -50,7 +51,7 @@ public class AppController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping
     @BizApi(summary = "create", description = "", tags = { "z-mist" })
     public Result<AppResp> create(@RequestBody @BizParam(name = "appReq", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) AppReq appReq, HttpServletRequest request) {
@@ -86,7 +87,7 @@ public class AppController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PutMapping("/{id}")
     @BizApi(summary = "update", description = "", tags = { "z-mist" })
     public Result<AppResp> update(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, @RequestBody @BizParam(name = "appReq", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) AppReq appReq, HttpServletRequest request) {
@@ -105,7 +106,7 @@ public class AppController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @DeleteMapping("/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
     public Result<Void> delete(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, HttpServletRequest request) {
@@ -123,7 +124,7 @@ public class AppController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/page")
     @BizApi(summary = "page", description = "", tags = { "z-mist" })
     public Map<String, Object> page(
@@ -153,7 +154,7 @@ public class AppController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/{id}")
     @BizApi(summary = "get", description = "", tags = { "z-mist" })
     public Result<AppResp> get(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id) {
@@ -164,7 +165,7 @@ public class AppController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/{id}/reset-secret")
     @BizApi(summary = "resetSecret", description = "", tags = { "z-mist" })
     public Result<ResetSecretResp> resetSecret(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, HttpServletRequest request) {
@@ -198,8 +199,7 @@ public class AppController {
     }
 
     private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        return (xff != null && !xff.isEmpty()) ? xff : "anonymous";
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {

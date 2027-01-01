@@ -46,7 +46,7 @@ public class StatsController {
     @Autowired
     private ZMistSecretAccessLogMapper accessLogMapper;
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/overview")
     @BizApi(summary = "overview", description = "", tags = { "z-mist" })
     public Map<String, Object> overview() {
@@ -77,7 +77,7 @@ public class StatsController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/daily")
     @BizApi(summary = "daily", description = "", tags = { "z-mist" })
     public Map<String, Object> daily(@RequestParam(defaultValue = "7") @BizParam(name = "days", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.QUERY) int days) {
@@ -110,7 +110,7 @@ public class StatsController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/top-secrets")
     @BizApi(summary = "topSecrets", description = "", tags = { "z-mist" })
     public Map<String, Object> topSecrets(@RequestParam(defaultValue = "10") @BizParam(name = "limit", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.QUERY) int limit) {
@@ -146,7 +146,7 @@ public class StatsController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/expiring")
     @BizApi(summary = "expiring", description = "", tags = { "z-mist" })
     public Map<String, Object> expiring() {

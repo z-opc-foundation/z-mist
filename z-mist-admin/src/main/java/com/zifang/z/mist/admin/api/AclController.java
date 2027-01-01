@@ -11,6 +11,7 @@ import com.zifang.z.mist.common.Result;
 import com.zifang.z.mist.core.domain.entity.ZMistSecretAcl;
 import com.zifang.z.mist.core.domain.mapper.ZMistSecretAclMapper;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
+import com.zifang.z.mist.admin.config.MistOperatorResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -82,7 +83,7 @@ public class AclController {
         }
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PutMapping("/{id}")
     @BizApi(summary = "update", description = "", tags = { "z-mist" })
     public Result<AclResp> update(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, @RequestBody @BizParam(name = "aclReq", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) AclReq aclReq, HttpServletRequest request) {
@@ -101,7 +102,7 @@ public class AclController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @DeleteMapping("/{id}")
     @BizApi(summary = "delete", description = "", tags = { "z-mist" })
     public Result<Void> delete(@PathVariable @BizParam(name = "id", type = BizField.FieldType.INTEGER, description = "", position = BizParam.Position.PATH) Long id, HttpServletRequest request) {
@@ -119,7 +120,7 @@ public class AclController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/page")
     @BizApi(summary = "page", description = "", tags = { "z-mist" })
     public Map<String, Object> page(
@@ -159,7 +160,7 @@ public class AclController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @GetMapping("/check")
     @BizApi(summary = "check", description = "", tags = { "z-mist" })
     public Map<String, Object> check(
@@ -190,11 +191,7 @@ public class AclController {
     }
 
     private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        if (xff != null && !xff.isEmpty()) {
-            return xff;
-        }
-        return "anonymous";
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {

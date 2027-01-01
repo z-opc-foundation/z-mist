@@ -15,7 +15,7 @@
 |------|-----|
 | **仓库** | `z-mist`（Secret Management Platform） |
 | **Maven 坐标** | `io.github.yuku123:z-mist:${revision}` |
-| **当前版本** | `1.0.5`（根 POM `<revision>`，CI-friendly versions + flatten-maven-plugin `oss` 模式） |
+| **当前版本** | `1.0.6`（根 POM `<revision>`，CI-friendly versions + flatten-maven-plugin `oss` 模式） |
 | **父项目** | `io.github.yuku123:z-boot-parent:1.2.6`（`<relativePath/>` 留空，parent 在 repo1 不在磁盘） |
 | **Maven Central** | 已发布：`z-mist` / `-common` / `-core` / `-web` / `-client` / `-sdk` 的 `1.0.2`~`1.0.4` 均实测 200 |
 | **默认端口** | HTTP `8080`（Spring Boot 默认，未覆盖）· Netty 私有协议 `9085`（`z-mist.server.port`） |
@@ -205,7 +205,7 @@ reactor 内 `z-mist-common` / `z-mist-core` / `z-mist-web` / `z-mist-admin` 四�
 `HEALTHCHECK` 访问 `http://127.0.0.1:8080/doc.html`，`ENTRYPOINT java -jar app.jar`。
 
 > ⚠️ 现状偏差（如实记录）：Dockerfile 里 `COPY z-mist-admin/target/z-mist-admin-1.0.0-SNAPSHOT.jar app.jar`
-> 仍指向历史快照名（当前版本为 `1.0.5`），且 admin 的 `repackage` 被 skip（输出非可执行 jar）。
+> 仍指向历史快照名（当前版本为 `1.0.6`），且 admin 的 `repackage` 被 skip（输出非可执行 jar）。
 > 直接 `docker build` 前需修正 jar 名与启动方式，勿据此假设镜像开箱可用。
 
 Maven Central 发布脚本见 [`_doc/003_script/deploy_maven_center.sh`](_doc/003_script/deploy_maven_center.sh)、

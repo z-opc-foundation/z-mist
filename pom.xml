@@ -102,7 +102,7 @@
              "No qualifying bean of type 'com.zifang.z.mist.core.domain.service.IZMistSecretService'"。
              ⚠ 1.0.4 已被 2026-10-27 之前的发布占位（Central 上 z-mist-core:1.0.4 在列），
              **同版本号不可重发** ⇒ 本次必须跳到 1.0.5。 -->
-        <revision>1.0.5</revision>
+        <revision>1.0.6</revision>
 
         <!-- 2026-09-29 迁移到 z-boot-parent：版本口径由父链下发，下面这些键已删——**父链面值与本仓
              逐字节相同**（键删了、tree 里这些坐标的版本一件没动）：

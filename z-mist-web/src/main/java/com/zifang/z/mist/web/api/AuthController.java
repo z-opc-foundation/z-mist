@@ -6,6 +6,7 @@ import com.zifang.z.meta.api.annotation.BizParam;
 import com.zifang.z.mist.common.Result;
 import com.zifang.z.mist.web.api.request.LoginRequest;
 import com.zifang.z.mist.web.api.response.LoginResp;
+import com.zifang.z.mist.web.config.MistOperatorResolver;
 import jakarta.annotation.Resource;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.crypto.bcrypt.BCrypt;
@@ -152,8 +153,7 @@ public class AuthController {
     }
 
     private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        return (xff != null && !xff.isEmpty()) ? xff : "anonymous";
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {

@@ -5,6 +5,7 @@ import com.zifang.z.meta.api.annotation.BizField;
 import com.zifang.z.meta.api.annotation.BizParam;
 import com.zifang.z.mist.admin.api.request.EaaSRequest;
 import com.zifang.z.mist.core.domain.service.IZMistSecretService;
+import com.zifang.z.mist.admin.config.MistOperatorResolver;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -37,7 +38,7 @@ public class EaaSController {
     @Autowired
     private IZMistSecretService secretService;
 
-    @PreAuthorize("hasAuthority('mist:secret:write') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:write')")
     @PostMapping("/encrypt")
     @BizApi(summary = "encrypt", description = "", tags = { "z-mist" })
     public Map<String, Object> encrypt(@RequestBody @BizParam(name = "req", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) EaaSRequest req, HttpServletRequest request) {
@@ -69,7 +70,7 @@ public class EaaSController {
         return result;
     }
 
-    @PreAuthorize("hasAuthority('mist:secret:read') or isAnonymous()")
+    @PreAuthorize("hasAuthority('mist:secret:read')")
     @PostMapping("/decrypt")
     @BizApi(summary = "decrypt", description = "", tags = { "z-mist" })
     public Map<String, Object> decrypt(@RequestBody @BizParam(name = "req", type = BizField.FieldType.STRING, description = "", position = BizParam.Position.BODY) EaaSRequest req, HttpServletRequest request) {
@@ -102,11 +103,7 @@ public class EaaSController {
     }
 
     private String currentOperator(HttpServletRequest request) {
-        String xff = request.getHeader("X-Staff-No");
-        if (xff != null && !xff.isEmpty()) {
-            return xff;
-        }
-        return "anonymous";
+        return MistOperatorResolver.resolve(request);
     }
 
     private String currentIp(HttpServletRequest request) {
