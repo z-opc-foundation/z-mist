@@ -88,7 +88,7 @@ public class WebhookNotifier {
     /**
      * 构建各渠道的 JSON payload.
      */
-    private String buildJsonBody(String channel, String title, String message) {
+    String buildJsonBody(String channel, String title, String message) {
         switch (channel) {
             case "dingtalk":
                 // 钉钉机器人 (自定义关键词: z-mist)
@@ -105,7 +105,7 @@ public class WebhookNotifier {
         }
     }
 
-    private String escapeJson(String s) {
+    static String escapeJson(String s) {
         if (s == null) {
             return "";
         }
