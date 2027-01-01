@@ -10,12 +10,9 @@ import org.springframework.security.web.SecurityFilterChain;
 /**
  * FEATURE022: 启用 @PreAuthorize 注解生效。
  * <p>
- * 必须配合 z-ctc-sso（或其他 Spring Security 适配器）才能真正校验权限。
- * 在没接 z-ctc 的情况下，{@code permitAll()} 放行所有请求，
- * 但 {@code @PreAuthorize} 注解已经挂上，将来 z-ctc 接入后立即生效。
- * <p>
- * 注：默认 SecurityAutoConfiguration 会启用 HTTP Basic，导致所有 API 401。
- * 这里显式声明 SecurityFilterChain.permitAll() 覆盖默认行为。
+ * 独立部署由 {@link MistLocalAuthFilter} 用登录 token 还原 SecurityContext，
+ * 未认证请求会被方法级 {@code @PreAuthorize} 拒绝；嵌入宿主时由 z-ctc-sso 写入主体。
+ * 显式声明 SecurityFilterChain 关闭 HTTP Basic / formLogin，避免默认行为劫持 API 401。
  */
 @Configuration
 @EnableGlobalMethodSecurity(prePostEnabled = true)
