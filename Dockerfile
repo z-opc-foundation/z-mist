@@ -10,12 +10,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends tzdata wget && 
 
 WORKDIR /app
 
-COPY z-mist-admin/target/z-mist-admin-1.0.0-SNAPSHOT.jar app.jar
+COPY z-mist-admin/target/z-mist-admin-*-exec.jar app.jar
 
 EXPOSE 8080
 
 # 健康检查（FEATURE034 T4）
 HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-  CMD wget -q -O- http://127.0.0.1:8080/doc.html || exit 1
+  CMD wget -q -O- http://127.0.0.1:8080/api/mist/health || exit 1
 
 ENTRYPOINT ["java", "-jar", "app.jar"]

@@ -138,9 +138,9 @@
                             <goal>repackage</goal>
                         </goals>
                         <configuration>
-                            <!-- FEATURE012: 关键修复 - 跳过 repackage, 让 z-mist-admin 输出普通 library jar
-                                 否则类被打到 BOOT-INF/classes/ 下, 主 fat-jar 的 classloader 找不到 SecretController -->
-                            <skip>true</skip>
+                            <!-- 保留普通 library jar（主 fat-jar 的 classloader 可从普通 jar 找到 SecretController），
+                                 同时额外产出 -exec.jar 供独立部署。 -->
+                            <classifier>exec</classifier>
                         </configuration>
                     </execution>
                 </executions>
